@@ -1,27 +1,32 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
-
 plugins {
-    alias(libs.plugins.kotlinJvm)
-    alias(libs.plugins.composeMultiplatform)
-    alias(libs.plugins.composeCompiler)
+    kotlin("multiplatform")
+    id("org.jetbrains.compose")
 }
 
-dependencies {
-    implementation(project(":shared"))
-
-    implementation(compose.desktop.currentOs)
-    implementation(libs.kotlinx.coroutinesSwing)
-
-    implementation(libs.compose.uiToolingPreview)
+kotlin {
+    jvm("jvm") { // Define el target 'jvm' de forma limpia
+        withJava()
+    }
+    sourceSets {
+        val jvmMain by getting { // Nombre estándar correcto ('jvmMain')
+            dependencies {
+                implementation(project(":shared"))
+                implementation(compose.desktop.currentOs)
+            }
+        }
+    }
 }
 
 compose.desktop {
     application {
         mainClass = "me.ragus.openfing_plus.MainKt"
-
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "me.ragus.openfing_plus"
+            targetFormats(
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Dmg,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Msi,
+                org.jetbrains.compose.desktop.application.dsl.TargetFormat.Deb
+            )
+            packageName = "StudentMoodleApp"
             packageVersion = "1.0.0"
         }
     }

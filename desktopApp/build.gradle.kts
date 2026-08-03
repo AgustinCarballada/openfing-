@@ -1,11 +1,11 @@
 plugins {
     kotlin("multiplatform")
     id("org.jetbrains.compose")
+    id("org.jetbrains.kotlin.plugin.compose")
 }
 
 kotlin {
     jvm("jvm") { // Define el target 'jvm' de forma limpia
-        withJava()
     }
     sourceSets {
         val jvmMain by getting { // Nombre estándar correcto ('jvmMain')
